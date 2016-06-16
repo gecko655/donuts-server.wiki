@@ -6,6 +6,7 @@ sudo rm /etc/localtime
 sudo ln -s /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
 sudo vi /etc/ssh/sshd_config
 # => #(ClientAliveInterval) \d+ -> \\1 15
+sudo systemctl restart sshd
 sudo yum update -y
 
 # Install elixir
@@ -37,6 +38,6 @@ git clone git@github.com:ayamamori/donuts-server.git
 cd donuts-server/
 mkdir log
 mix deps.get
-elixir --detached -S mix run -e DonutsServer.tcp_server
-elixir --detached -S mix run -e DonutsServer.udp_server
+elixir --detached -S mix run -e DonutsServer.tcp_server # => start tcp server
+elixir --detached -S mix run -e DonutsServer.udp_server # => start udp server
 ```
