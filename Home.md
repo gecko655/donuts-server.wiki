@@ -2,6 +2,7 @@ How to install
 ```
 #Common setting
 set -o vi
+sudo rm /etc/localtime
 sudo ln -s /usr/share/zoneinfo/Asia/Tokyo /etc/localtime
 sudo vi /etc/ssh/sshd_config
 # => #(ClientAliveInterval) \d+ -> \\1 15
